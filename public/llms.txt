@@ -1,6 +1,6 @@
 # AI Safety Kazakhstan
 
-> A community in Kazakhstan working toward making sure AI goes well by reducing risks from advanced AI.
+> A community in Kazakhstan working to reduce catastrophic and existential risks from advanced AI.
 
 - Website: https://aisafetykz.org/ (in Russian: https://aisafetykz.org/ru/)
 - Community (Telegram): https://t.me/aisafetykz

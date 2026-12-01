@@ -17,14 +17,14 @@ type Candidate = [token: string, before: number, after: number];
 export const STRINGS = {
   en: {
     name: "AI Safety Kazakhstan",
-    description: "Making sure AI goes well. A community in Kazakhstan working toward reducing risks.",
+    description: "Making sure AI goes well. A community in Kazakhstan working to reduce catastrophic and existential risks from advanced AI.",
     imageAlt:
       "AI Safety Kazakhstan in large serif letters made of numbers, beside the Baiterek tower set in the same numbers.",
     locale: "en_US",
     towerLabel: "The Baiterek tower in Astana, drawn out of rows of numbers.",
     join: "Join",
     joinCommunity: "Join the community",
-    lede: "A community in Kazakhstan working toward reducing risks.",
+    lede: "A community in Kazakhstan working to reduce catastrophic and existential risks from advanced AI.",
     nextToken: "next token",
     footer: "Footer",
     language: "Language",
@@ -45,14 +45,14 @@ export const STRINGS = {
   },
   ru: {
     name: "AI Safety Kazakhstan",
-    description: "Чтобы с ИИ всё было хорошо. Сообщество в Казахстане, которое работает над снижением рисков.",
+    description: "Чтобы с ИИ всё было хорошо. Сообщество в Казахстане, которое работает над снижением катастрофических и экзистенциальных рисков от продвинутого ИИ.",
     imageAlt:
       "AI Safety Kazakhstan крупными буквами с засечками, сложенными из чисел, рядом с монументом Байтерек из тех же чисел.",
     locale: "ru_RU",
     towerLabel: "Монумент Байтерек в Астане, нарисованный рядами чисел.",
     join: "Вступить",
     joinCommunity: "Вступить в сообщество",
-    lede: "Сообщество в Казахстане, которое работает над снижением рисков.",
+    lede: "Сообщество в Казахстане, которое работает над снижением катастрофических и экзистенциальных рисков от продвинутого ИИ.",
     nextToken: "следующий токен",
     footer: "Контакты",
     language: "Язык",
