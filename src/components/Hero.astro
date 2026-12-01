@@ -4,10 +4,16 @@
 // "aside" slot bottom right. On phones the corner stays top right and the
 // other three stack at the bottom. The open space holds the art: the
 // Baiterek tower written out in weights, which places itself around the text.
+// `label` describes the art to screen readers.
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
 ---
 
 <section class="hero" data-baiterek>
-  <canvas role="img" aria-label="The Baiterek tower in Astana, drawn out of rows of numbers."></canvas>
+  <canvas role="img" aria-label={label}></canvas>
   <div class="content" data-content>
     <div class="title" data-title><slot /></div>
     <div class="corner"><slot name="corner" /></div>

@@ -13,13 +13,23 @@ const KEEP_OUTS = 12; // too
 // What the tower is asked, and what it answers: on each forward pass one
 // prompt resolves in the trunk and the sphere says the token that comes
 // next. The shader knows how many there are and how long the longest prompt
-// is. The first is the page's own statement, whose last word waits for it.
-const PROMPTS: [prompt: string, next: string][] = [
-  ["making sure AI goes", "well"],
-  ["AI safety", "kazakhstan"],
-  ["бәй", "терек"],
-  ["the tree of", "life"],
-];
+// is. The first is the page's own statement, whose last word waits for it,
+// so they follow the page's language.
+const PROMPTS_BY_LANG: Record<string, [prompt: string, next: string][]> = {
+  en: [
+    ["making sure AI goes", "well"],
+    ["AI safety", "kazakhstan"],
+    ["бәй", "терек"],
+    ["the tree of", "life"],
+  ],
+  ru: [
+    ["чтобы с ИИ всё было", "хорошо"],
+    ["AI safety", "kazakhstan"],
+    ["бәй", "терек"],
+    ["древо", "жизни"],
+  ],
+};
+const PROMPTS = PROMPTS_BY_LANG[document.documentElement.lang] ?? PROMPTS_BY_LANG.en;
 const WORD_CELLS = 20;
 // A pass's timing, as the shader has it, in seconds: from planting to the
 // first pass, from one pass to the next, into a pass until it starts up the

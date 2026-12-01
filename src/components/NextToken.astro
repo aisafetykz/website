@@ -15,13 +15,14 @@
 // `prompt` is the sentence up to the word, as tokens with their ids, each
 // with the space before it. Each candidate is its token, its probability
 // going into the layers and its probability coming out; the first one is
-// the word.
+// the word. `label` heads the list.
 interface Props {
   prompt: [token: string, id: number][];
   candidates: [token: string, before: number, after: number][];
+  label: string;
 }
 
-const { prompt, candidates } = Astro.props;
+const { prompt, candidates, label } = Astro.props;
 ---
 
 <span class="sentence" data-next data-candidates={JSON.stringify(candidates)}
@@ -32,7 +33,7 @@ const { prompt, candidates } = Astro.props;
   }{" "}<span class="next"
     ><span class="token">{candidates[0][0]}</span
     ><span class="dist" aria-hidden="true"
-      ><span class="label">next token</span
+      ><span class="label">{label}</span
       ><span class="rows" style={`--count: ${candidates.length}`}
         >{
           candidates.map(([token]) => (

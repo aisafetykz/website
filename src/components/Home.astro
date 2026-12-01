@@ -1,0 +1,68 @@
+---
+// The homepage, in either language (see src/i18n.ts).
+import Base from "../layouts/Base.astro";
+import Hero from "./Hero.astro";
+import NextToken from "./NextToken.astro";
+import { HOME, STRINGS, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = STRINGS[lang];
+const other = t.switchTo.lang as Lang;
+---
+
+<Base lang={lang}>
+  <Hero label={t.towerLabel}>
+    <h1 class="display">{t.name}</h1>
+    <div class="corner" slot="corner">
+      <a class="lang" href={HOME[other]} hreflang={other} lang={other} title={t.switchTo.title}>{t.switchTo.label}</a>
+      <a class="btn join" href="https://t.me/aisafetykz" target="_blank" rel="noopener">{t.join}</a>
+    </div>
+    <p slot="statement">
+      <NextToken prompt={t.prompt} candidates={t.candidates} label={t.nextToken} />
+    </p>
+    <div slot="aside">
+      <p class="lede">{t.lede}</p>
+      <div class="actions">
+        <a class="btn" href="https://t.me/aisafetykz" target="_blank" rel="noopener">{t.joinCommunity} <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </Hero>
+</Base>
+
+<style>
+  .display {
+    font-size: var(--text-display);
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    margin: 0;
+    /* Trims the line's top space, so the capitals can line up with the header. */
+    text-box: trim-both cap alphabetic;
+  }
+  .corner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .lang {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+  .lang:hover {
+    color: var(--blue);
+  }
+  .join {
+    min-height: 40px;
+    padding: 0.4em 1.1em;
+  }
+  .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+</style>

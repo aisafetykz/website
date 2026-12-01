@@ -2,6 +2,6 @@
 
 > A community in Kazakhstan working toward making sure AI goes well by reducing risks from advanced AI.
 
-- Website: https://aisafetykz.org/
+- Website: https://aisafetykz.org/ (in Russian: https://aisafetykz.org/ru/)
 - Community (Telegram): https://t.me/aisafetykz
 - Email: hello@aisafetykz.org

@@ -1,6 +1,6 @@
 # aisafetykz.org
 
-Website for AI Safety Kazakhstan, an AI safety community in Astana. A single page built with [Astro](https://astro.build) and Bun.
+Website for AI Safety Kazakhstan, an AI safety community in Astana. A single page, in English and Russian, built with [Astro](https://astro.build) and Bun.
 
 ```sh
 bun install
@@ -8,7 +8,8 @@ bun run dev      # http://localhost:4321
 bun run build    # static output in dist/
 ```
 
-- Page: `src/pages/index.astro`
+- Page: `src/components/Home.astro`, served in English at `/` and in Russian at `/ru/` (`src/pages/`)
+- Words in each language: `src/i18n.ts`; the tower's hidden prompts are in `src/baiterek/client.ts`
 - Hero, footer, layout: `src/components/`, `src/layouts/Base.astro`
 - Colours and fonts: `src/styles/global.css`
 - Logo: `public/logo.svg`, which is also the tab icon. The two PNG icons are made from it with ImageMagick:

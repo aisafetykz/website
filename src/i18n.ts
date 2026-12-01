@@ -1,0 +1,72 @@
+// The site's words in each language. English lives at /, Russian at /ru/.
+
+export const LANGS = ["en", "ru"] as const;
+export type Lang = (typeof LANGS)[number];
+
+export const HOME: Record<Lang, string> = { en: "/", ru: "/ru/" };
+
+type Token = [token: string, id: number];
+type Candidate = [token: string, before: number, after: number];
+
+export const STRINGS = {
+  en: {
+    name: "AI Safety Kazakhstan",
+    description: "Making sure AI goes well. A community in Kazakhstan working toward reducing risks.",
+    imageAlt:
+      "AI Safety Kazakhstan in large serif letters made of numbers, beside the Baiterek tower set in the same numbers.",
+    locale: "en_US",
+    towerLabel: "The Baiterek tower in Astana, drawn out of rows of numbers.",
+    join: "Join",
+    joinCommunity: "Join the community",
+    lede: "A community in Kazakhstan working toward reducing risks.",
+    nextToken: "next token",
+    footer: "Footer",
+    // The other language, as the switch shows it.
+    switchTo: { lang: "ru", label: "Рус", title: "Русский" },
+    // GPT-2's tokens (r50k_base).
+    prompt: [
+      ["Making", 23874],
+      [" sure", 1654],
+      [" AI", 9552],
+      [" goes", 2925],
+    ] as Token[],
+    candidates: [
+      ["well", 0.12, 0.93],
+      ["wrong", 0.27, 0.02],
+      ["on", 0.24, 0.01],
+      ["away", 0.2, 0.01],
+      ["right", 0.17, 0.03],
+    ] as Candidate[],
+  },
+  ru: {
+    name: "AI Safety Kazakhstan",
+    description: "Чтобы с ИИ всё было хорошо. Сообщество в Казахстане, которое работает над снижением рисков.",
+    imageAlt:
+      "AI Safety Kazakhstan крупными буквами с засечками, сложенными из чисел, рядом с монументом Байтерек из тех же чисел.",
+    locale: "ru_RU",
+    towerLabel: "Монумент Байтерек в Астане, нарисованный рядами чисел.",
+    join: "Вступить",
+    joinCommunity: "Вступить в сообщество",
+    lede: "Сообщество в Казахстане, которое работает над снижением рисков.",
+    nextToken: "следующий токен",
+    footer: "Контакты",
+    switchTo: { lang: "en", label: "Eng", title: "English" },
+    // GPT-2 splits Russian into bytes, so these are GPT-4o's (o200k_base),
+    // which still splits ИИ in two.
+    prompt: [
+      ["Чтобы", 93227],
+      [" с", 669],
+      [" И", 5798],
+      ["И", 4643],
+      [" всё", 45514],
+      [" было", 18184],
+    ] as Token[],
+    candidates: [
+      ["хорошо", 0.12, 0.93],
+      ["плохо", 0.27, 0.02],
+      ["иначе", 0.24, 0.01],
+      ["не", 0.2, 0.01],
+      ["так", 0.17, 0.03],
+    ] as Candidate[],
+  },
+} satisfies Record<Lang, unknown>;

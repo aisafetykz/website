@@ -1,18 +1,23 @@
 ---
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
+import { HOME, LANGS, STRINGS, type Lang } from "../i18n";
 
-const title = "AI Safety Kazakhstan";
-const description = "Making sure AI goes well. A community in Kazakhstan working toward reducing risks.";
-const imageAlt = "AI Safety Kazakhstan in large serif letters made of numbers, beside the Baiterek tower set in the same numbers.";
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { name: title, description, imageAlt, locale } = STRINGS[lang];
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const others = LANGS.filter((l) => l !== lang);
 
 const organization = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: title,
   alternateName: "AI Safety KZ",
-  url: Astro.site?.href,
+  url: new URL(HOME[lang], Astro.site).href,
   description,
   email: "hello@aisafetykz.org",
   areaServed: { "@type": "Country", name: "Kazakhstan" },
@@ -21,7 +26,7 @@ const organization = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -29,6 +34,8 @@ const organization = {
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonical} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(HOME[l], Astro.site).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(HOME.en, Astro.site).href} />
     <link rel="icon" href="/logo.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -39,7 +46,8 @@ const organization = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={locale} />
+    {others.map((l) => <meta property="og:locale:alternate" content={STRINGS[l].locale} />)}
     <meta property="og:image" content={new URL("/og.png", Astro.site).href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -62,6 +70,6 @@ const organization = {
     <main>
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>
