@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- The logo as a profile picture: full-bleed gold, so the platform's own
+       circle or rounded-square crop is the tile, and the shanyrak scaled to
+       64% of the width so it sits well inside the circle. -->
+  <rect width="64" height="64" fill="#f2b42e"/>
+  <g stroke="#0f1d36" stroke-width="6" transform="translate(32 32) scale(0.8533) translate(-32 -32)">
+    <circle cx="32" cy="32" r="21"/>
+    <path d="M26 11.8Q19 32 26 52.2M38 11.8Q45 32 38 52.2M11.8 26Q32 19 52.2 26M11.8 38Q32 45 52.2 38"/>
+  </g>
+</svg>
