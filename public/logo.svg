@@ -1,6 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <title>AI Safety Kazakhstan</title>
-  <!-- An A, with a golden point where its crossbar would be. -->
-  <path d="M32 4 60 60H48.5L32 25 15.5 60H4Z" fill="#0f1d36"/>
-  <circle cx="32" cy="50" r="8" fill="#f2b42e"/>
+  <!-- A shanyrak seen from below on a gold tile: the crown ring and its
+       bowed crossed bars. -->
+  <rect width="64" height="64" rx="14" fill="#f2b42e"/>
+  <g stroke="#0f1d36" stroke-width="6">
+    <circle cx="32" cy="32" r="21"/>
+    <path d="M26 11.8Q19 32 26 52.2M38 11.8Q45 32 38 52.2M11.8 26Q32 19 52.2 26M11.8 38Q32 45 52.2 38"/>
+  </g>
 </svg>
