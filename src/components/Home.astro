@@ -3,7 +3,8 @@
 import Base from "../layouts/Base.astro";
 import Hero from "./Hero.astro";
 import NextToken from "./NextToken.astro";
-import { HOME, STRINGS, type Lang } from "../i18n";
+import LangSwitch from "./LangSwitch.astro";
+import { STRINGS, type Lang } from "../i18n";
 
 interface Props {
   lang: Lang;
@@ -11,19 +12,13 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = STRINGS[lang];
-const other = t.switchTo.lang as Lang;
 ---
 
 <Base lang={lang}>
   <Hero label={t.towerLabel}>
     <h1 class="display">{t.name}</h1>
     <div class="corner" slot="corner">
-      <a class="lang" href={HOME[other]} hreflang={other} lang={other} title={t.switchTo.title}
-        ><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"
-          ><circle cx="12" cy="12" r="9.2"></circle><ellipse cx="12" cy="12" rx="4" ry="9.2"></ellipse><path d="M2.8 12h18.4"
-          ></path></svg
-        >{t.switchTo.label}</a
-      >
+      <LangSwitch lang={lang} />
       <a class="btn join" href="https://t.me/aisafetykz" target="_blank" rel="noopener">{t.join}</a>
     </div>
     <p slot="statement">
@@ -51,18 +46,6 @@ const other = t.switchTo.lang as Lang;
     display: flex;
     align-items: center;
     gap: 20px;
-  }
-  .lang {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-    color: var(--ink-soft);
-    text-decoration: none;
-  }
-  .lang:hover {
-    color: var(--blue);
   }
   .join {
     min-height: 40px;

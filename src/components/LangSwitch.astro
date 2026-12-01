@@ -1,0 +1,121 @@
+---
+// The language dropdown: the page's own language with its flag, opening onto
+// every language the site has. A <details>, so it works without script; the
+// script only closes it on a click elsewhere or Escape.
+import { HOME, LANGS, NAMES, STRINGS, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const current = NAMES[lang];
+---
+
+<details class="langs" data-langs>
+  <summary aria-label={`${STRINGS[lang].language}: ${current.name}`} title={STRINGS[lang].language}>
+    <img class="flag" src={current.flag} alt="" width="21" height="14" />
+    <span>{current.short}</span>
+    <svg class="chevron" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"
+      ><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg
+    >
+  </summary>
+  <ul>
+    {
+      LANGS.map((l) => (
+        <li>
+          <a href={HOME[l]} hreflang={l} lang={l} aria-current={l === lang ? "page" : undefined}>
+            <img class="flag" src={NAMES[l].flag} alt="" width="21" height="14" />
+            {NAMES[l].name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>("[data-langs]").forEach((menu) => {
+    document.addEventListener("click", (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+    });
+    menu.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !menu.open) return;
+      menu.open = false;
+      menu.querySelector("summary")!.focus();
+    });
+  });
+</script>
+
+<style>
+  .langs {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+  }
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 4px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover,
+  .langs[open] summary {
+    color: var(--ink);
+  }
+  .chevron {
+    transition: transform 0.2s var(--ease);
+  }
+  .langs[open] .chevron {
+    transform: rotate(180deg);
+  }
+  .flag {
+    display: block;
+    flex: none;
+    width: 21px;
+    height: 14px;
+    border-radius: 2px;
+    object-fit: cover;
+    /* Keeps the white of a flag from melting into the paper. */
+    outline: 1px solid var(--line);
+  }
+  ul {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 10;
+    min-width: 11rem;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(15, 29, 54, 0.12);
+  }
+  ul a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  ul a:hover {
+    background: color-mix(in srgb, var(--blue) 8%, transparent);
+  }
+  ul a[aria-current] {
+    font-weight: 600;
+  }
+</style>

@@ -5,6 +5,12 @@ export type Lang = (typeof LANGS)[number];
 
 export const HOME: Record<Lang, string> = { en: "/", ru: "/ru/" };
 
+// Each language as the switch lists it, in its own words.
+export const NAMES: Record<Lang, { name: string; short: string; flag: string }> = {
+  en: { name: "English", short: "EN", flag: "/flags/gb.svg" },
+  ru: { name: "Русский", short: "RU", flag: "/flags/ru.svg" },
+};
+
 type Token = [token: string, id: number];
 type Candidate = [token: string, before: number, after: number];
 
@@ -21,8 +27,7 @@ export const STRINGS = {
     lede: "A community in Kazakhstan working toward reducing risks.",
     nextToken: "next token",
     footer: "Footer",
-    // The other language, as the switch shows it.
-    switchTo: { lang: "ru", label: "Рус", title: "Русский" },
+    language: "Language",
     // GPT-2's tokens (r50k_base).
     prompt: [
       ["Making", 23874],
@@ -50,7 +55,7 @@ export const STRINGS = {
     lede: "Сообщество в Казахстане, которое работает над снижением рисков.",
     nextToken: "следующий токен",
     footer: "Контакты",
-    switchTo: { lang: "en", label: "Eng", title: "English" },
+    language: "Язык",
     // GPT-2 splits Russian into bytes, so these are GPT-4o's (o200k_base),
     // which still splits ИИ in two.
     prompt: [
