@@ -7,7 +7,7 @@ export const HOME: Record<Lang, string> = { en: "/", ru: "/ru/" };
 
 // Each language as the switch lists it, in its own words.
 export const NAMES: Record<Lang, { name: string; short: string; flag: string }> = {
-  en: { name: "English", short: "EN", flag: "/flags/gb.svg" },
+  en: { name: "English", short: "EN", flag: "/flags/us.svg" },
   ru: { name: "Русский", short: "RU", flag: "/flags/ru.svg" },
 };
 
