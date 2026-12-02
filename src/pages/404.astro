@@ -1,0 +1,84 @@
+---
+// The page for addresses that lead nowhere. There is one 404 for the whole
+// site, so it is set in English and turns Russian under /ru/.
+import Base from "../layouts/Base.astro";
+import { PATHS, STRINGS } from "../i18n";
+
+const t = STRINGS.en;
+const ru = {
+  title: STRINGS.ru.notFoundTitle,
+  text: STRINGS.ru.notFoundText,
+  back: STRINGS.ru.backHome,
+  doc: `${STRINGS.ru.notFound} · ${STRINGS.ru.name}`,
+  home: PATHS.home.ru,
+};
+---
+
+<Base lang="en" title={t.notFound} description={t.notFoundText} noindex>
+  <header class="container top">
+    <a class="name" href={PATHS.home.en} data-home>
+      <img src="/logo.svg" alt="" width="28" height="28" />
+      {t.name}
+    </a>
+  </header>
+
+  <div class="container stage" data-lost data-ru={JSON.stringify(ru)}>
+    <p class="code" aria-hidden="true">404</p>
+    <h1 data-w="title">{t.notFoundTitle}</h1>
+    <p class="lede" data-w="text">{t.notFoundText}</p>
+    <a class="btn" href={PATHS.home.en} data-home><span data-w="back">{t.backHome}</span> <span class="arrow">→</span></a>
+  </div>
+</Base>
+
+<script>
+  // Russian under /ru/.
+  if (location.pathname.startsWith("/ru/")) {
+    const ru = JSON.parse(document.querySelector<HTMLElement>("[data-lost]")!.dataset.ru!);
+    document.documentElement.lang = "ru";
+    document.title = ru.doc;
+    document.querySelectorAll<HTMLElement>("[data-w]").forEach((el) => (el.textContent = ru[el.dataset.w!]));
+    document.querySelectorAll<HTMLAnchorElement>("[data-home]").forEach((a) => (a.href = ru.home));
+  }
+</script>
+
+<style>
+  .top {
+    display: flex;
+    align-items: center;
+    min-height: 72px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .name {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-head);
+    font-size: 1.05rem;
+    text-decoration: none;
+  }
+
+  .stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding-top: clamp(32px, 6vw, 80px);
+    padding-bottom: clamp(64px, 10vw, 128px);
+    min-height: calc(100svh - 72px - 73px);
+  }
+  .code {
+    margin: 0 0 clamp(8px, 2vw, 24px);
+    font-family: var(--font-head);
+    font-size: clamp(7rem, 3rem + 18vw, 17rem);
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+  }
+  h1 {
+    margin: 0 0 0.3em;
+    font-size: clamp(1.8rem, 1.2rem + 2vw, 2.8rem);
+  }
+  .lede {
+    margin-bottom: 28px;
+  }
+</style>

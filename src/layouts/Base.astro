@@ -10,9 +10,11 @@ interface Props {
   // A page's own title and description; the homepage uses the site's.
   title?: string;
   description?: string;
+  // Kept out of search, with no canonical or language versions (the 404).
+  noindex?: boolean;
 }
 
-const { lang, page = "home" } = Astro.props;
+const { lang, page = "home", noindex = false } = Astro.props;
 const { name: siteName, imageAlt, locale } = STRINGS[lang];
 const title = Astro.props.title ? `${Astro.props.title} · ${siteName}` : siteName;
 const description = Astro.props.description ?? STRINGS[lang].description;
@@ -40,10 +42,18 @@ const organization = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href={canonical} />
-    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(PATHS[page][l], Astro.site).href} />)}
-    <link rel="alternate" hreflang="x-default" href={new URL(PATHS[page].en, Astro.site).href} />
+    <meta name="robots" content={noindex ? "noindex" : "index, follow"} />
+    {
+      !noindex && (
+        <>
+          <link rel="canonical" href={canonical} />
+          {LANGS.map((l) => (
+            <link rel="alternate" hreflang={l} href={new URL(PATHS[page][l], Astro.site).href} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={new URL(PATHS[page].en, Astro.site).href} />
+        </>
+      )
+    }
     <link rel="icon" href="/logo.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

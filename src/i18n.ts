@@ -40,6 +40,10 @@ export const STRINGS = {
     researcher: "Independent AI safety researcher",
     contact: "Please contact us at",
     contactLabel: "Contact",
+    notFound: "Page not found",
+    notFoundTitle: "Out of distribution.",
+    notFoundText: "We couldn’t find this page. It may have moved, or it never existed.",
+    backHome: "Back home",
     // GPT-2's tokens (r50k_base).
     prompt: [
       ["Making", 23874],
@@ -75,6 +79,10 @@ export const STRINGS = {
     researcher: "Независимый исследователь безопасности ИИ",
     contact: "Пишите нам на",
     contactLabel: "Связаться",
+    notFound: "Страница не найдена",
+    notFoundTitle: "Вне распределения.",
+    notFoundText: "Такой страницы нет. Возможно, она переехала или её никогда не было.",
+    backHome: "На главную",
     // GPT-2 splits Russian into bytes, so these are GPT-4o's (o200k_base),
     // which still splits ИИ in two.
     prompt: [
