@@ -7,6 +7,7 @@ export type Lang = (typeof LANGS)[number];
 export const PATHS = {
   home: { en: "/", ru: "/ru/" },
   about: { en: "/about/", ru: "/ru/about/" },
+  start: { en: "/start/", ru: "/ru/start/" },
 } satisfies Record<string, Record<Lang, string>>;
 export type Page = keyof typeof PATHS;
 
@@ -44,6 +45,14 @@ export const STRINGS = {
     notFoundTitle: "Out of distribution.",
     notFoundText: "We couldn’t find this page. It may have moved, or it never existed.",
     backHome: "Back home",
+    start: "Start here",
+    startDescription: "Where to begin with AI safety: why it matters, what to read, courses to take and how to get involved.",
+    startLede: "New to AI safety? A short, opinionated list: why it matters, what to read next, and where to go from there.",
+    // Only the Russian page needs to say what it is in.
+    startLangNote: "",
+    inRussian: "",
+    nextStep: "Next step",
+    nextText: "Read something here and want to talk it over? Come and find us.",
     // GPT-2's tokens (r50k_base).
     prompt: [
       ["Making", 23874],
@@ -83,6 +92,13 @@ export const STRINGS = {
     notFoundTitle: "Вне распределения.",
     notFoundText: "Такой страницы нет. Возможно, она переехала или её никогда не было.",
     backHome: "На главную",
+    start: "С чего начать",
+    startDescription: "С чего начать знакомство с безопасностью ИИ: почему это важно, что читать, какие курсы пройти и как включиться.",
+    startLede: "Впервые слышите о безопасности ИИ? Короткий список с нашим выбором: почему это важно, что читать дальше и куда идти потом.",
+    startLangNote: "Почти всё здесь на английском. То, что есть на русском, отмечено.",
+    inRussian: "есть на русском",
+    nextStep: "Следующий шаг",
+    nextText: "Прочитали что-то отсюда и хотите обсудить? Приходите к нам.",
     // GPT-2 splits Russian into bytes, so these are GPT-4o's (o200k_base),
     // which still splits ИИ in two.
     prompt: [

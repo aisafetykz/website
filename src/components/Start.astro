@@ -1,0 +1,220 @@
+---
+// The "Start here" page, in either language (see src/i18n.ts): a short
+// reading list for newcomers (src/resources.ts). Light blue like the about
+// page, ending on the same navy band, here pointing to the community.
+import Base from "../layouts/Base.astro";
+import LangSwitch from "./LangSwitch.astro";
+import { PATHS, STRINGS, type Lang } from "../i18n";
+import { SECTIONS } from "../resources";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = STRINGS[lang];
+---
+
+<Base lang={lang} page="start" title={t.start} description={t.startDescription}>
+  <header class="container top">
+    <a class="name" href={PATHS.home[lang]}>
+      <img src="/logo.svg" alt="" width="28" height="28" />
+      {t.name}
+    </a>
+    <LangSwitch lang={lang} page="start" />
+  </header>
+
+  <div class="container intro">
+    <h1>{t.start}</h1>
+    <p class="lede">{t.startLede}</p>
+    {t.startLangNote && <p class="note">{t.startLangNote}</p>}
+  </div>
+
+  <div class="container body">
+    {
+      SECTIONS.map((section) => (
+        <section aria-labelledby={section.id}>
+          <h2 id={section.id}>{section.title[lang]}</h2>
+          <ul>
+            {section.items.map((item) => (
+              <li>
+                <a href={item.url} target="_blank" rel="noopener">
+                  {item.title[lang]} <span class="arrow">↗</span>
+                </a>
+                <p>{item.note[lang]}</p>
+                <span class="tags">
+                  <span>{item.kind[lang]}</span>
+                  {item.ru && t.inRussian && <span class="ru">{t.inRussian}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="next" aria-labelledby="next">
+    <div class="container">
+      <h2 id="next">{t.nextStep}</h2>
+      <p>{t.nextText}</p>
+      <a class="btn" href="https://t.me/aisafetykz" target="_blank" rel="noopener">
+        {t.joinCommunity} <span class="arrow">→</span>
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 72px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .name {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-head);
+    font-size: 1.05rem;
+    text-decoration: none;
+  }
+  .intro {
+    padding-top: clamp(48px, 10vw, 140px);
+  }
+  h1 {
+    margin: 0 0 0.35em;
+    font-size: var(--text-display);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .intro .lede {
+    margin: 0;
+  }
+  .note {
+    margin: 1em 0 0;
+    font-size: 0.98rem;
+    color: var(--ink-soft);
+  }
+
+  h2 {
+    margin: 0 0 0.5em;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .body {
+    display: grid;
+    gap: clamp(48px, 7vw, 88px);
+    max-width: calc(52rem + 2 * var(--gutter));
+    padding-top: clamp(56px, 8vw, 104px);
+    padding-bottom: clamp(56px, 9vw, 120px);
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Each resource: its title, why it is here, and what it is. */
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "title tags"
+      "note note";
+    gap: 4px 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  li a {
+    grid-area: title;
+    font-family: var(--font-head);
+    font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  li a:hover {
+    color: var(--blue);
+  }
+  li a .arrow {
+    font-size: 0.7em;
+    color: var(--ink-soft);
+  }
+  li p {
+    grid-area: note;
+    margin: 0;
+    color: var(--ink-soft);
+  }
+  .tags {
+    grid-area: tags;
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+    padding-top: 0.35em;
+    font: 500 0.75rem / 1 var(--font-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .tags .ru {
+    padding: 3px 6px;
+    border-radius: 4px;
+    background: var(--yellow-soft);
+    color: var(--ink);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* Navy: the colour tokens swap, so everything inside turns light on dark. */
+  .next {
+    --paper: #0f1d36;
+    --ink: #e6f4f7;
+    --ink-soft: rgba(230, 244, 247, 0.72);
+    --blue: var(--yellow);
+    padding: clamp(56px, 9vw, 120px) 0;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .next p {
+    max-width: 30em;
+    margin: 0 0 28px;
+    font-family: var(--font-head);
+    font-size: clamp(1.4rem, 0.9rem + 2vw, 2.4rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  /* The button keeps its navy-on-light look against the band. */
+  .next .btn {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .next .btn:hover {
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: #0f1d36;
+  }
+
+  @media (max-width: 560px) {
+    li {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "title"
+        "note"
+        "tags";
+    }
+    .tags {
+      padding-top: 6px;
+    }
+  }
+</style>
