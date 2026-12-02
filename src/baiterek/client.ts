@@ -94,6 +94,10 @@ export async function mount(root: HTMLElement) {
   }
   gl.useProgram(prog);
   const uniform = (name: string) => gl.getUniformLocation(prog, name);
+  // The textures are data, not pictures: the tower map's red and green mark
+  // steel and sphere. Safari on wide-colour screens would otherwise convert
+  // them, and the sphere's green picks up enough red to read as steel.
+  gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
 
   const texture = (unit: number, name: string) => {
     const tex = gl.createTexture();
@@ -114,7 +118,7 @@ export async function mount(root: HTMLElement) {
   const uploadWords = texture(2, "uWords");
   const words = document.createElement("canvas");
   const map = document.createElement("canvas");
-  const mapContext = map.getContext("2d", { willReadFrequently: true })!;
+  const mapContext = map.getContext("2d", { willReadFrequently: true, colorSpace: "srgb" })!;
   const atlas = document.createElement("canvas");
 
   let dpr = 1;
