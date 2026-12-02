@@ -3,5 +3,6 @@
 > A community in Kazakhstan working to reduce catastrophic and existential risks from advanced AI.
 
 - Website: https://aisafetykz.org/ (in Russian: https://aisafetykz.org/ru/)
+- About: https://aisafetykz.org/about/ (founder: Alisher Yeginbay, independent AI safety researcher: https://yeginbay.com)
 - Community (Telegram): https://t.me/aisafetykz
 - Email: hello@aisafetykz.org

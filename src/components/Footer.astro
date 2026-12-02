@@ -1,5 +1,5 @@
 ---
-import { HOME, STRINGS, type Lang } from "../i18n";
+import { PATHS, STRINGS, type Lang } from "../i18n";
 
 interface Props {
   lang: Lang;
@@ -11,11 +11,12 @@ const t = STRINGS[lang];
 
 <footer class="site-footer">
   <div class="container bar">
-    <a class="name" href={HOME[lang]}>
+    <a class="name" href={PATHS.home[lang]}>
       <img src="/logo.svg" alt="" width="28" height="28" />
       {t.name}
     </a>
     <nav aria-label={t.footer}>
+      <a href={PATHS.about[lang]}>{t.about}</a>
       <a href="mailto:hello@aisafetykz.org">hello@aisafetykz.org</a>
       <span class="socials">
         <a class="icon" href="https://t.me/aisafetykz" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram">
@@ -69,6 +70,7 @@ const t = STRINGS[lang];
     display: flex;
     align-items: center;
     gap: 20px;
+    flex-wrap: wrap;
     font-size: 0.98rem;
   }
   nav a {

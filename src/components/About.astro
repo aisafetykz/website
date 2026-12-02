@@ -1,0 +1,179 @@
+---
+// The about page, in either language (see src/i18n.ts): who runs the community.
+// On the light blue paper, with the contact as a full-width navy band.
+import Base from "../layouts/Base.astro";
+import LangSwitch from "./LangSwitch.astro";
+import { PATHS, STRINGS, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = STRINGS[lang];
+
+const people = [{ name: "Alisher Yeginbay", roles: [t.founder, t.researcher], url: "https://yeginbay.com" }];
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: people[0].name,
+  jobTitle: people[0].roles,
+  url: people[0].url,
+  memberOf: { "@type": "Organization", name: t.name, url: new URL(PATHS.home[lang], Astro.site).href },
+};
+
+const email = "hello@aisafetykz.org";
+---
+
+<Base lang={lang} page="about" title={t.about} description={t.aboutDescription}>
+  <script type="application/ld+json" set:html={JSON.stringify(person)} />
+
+  <header class="container top">
+    <a class="name" href={PATHS.home[lang]}>
+      <img src="/logo.svg" alt="" width="28" height="28" />
+      {t.name}
+    </a>
+    <LangSwitch lang={lang} page="about" />
+  </header>
+  <div class="container intro">
+    <h1>{t.about}</h1>
+  </div>
+
+  <div class="container body">
+    <section class="people" aria-labelledby="people">
+      <h2 id="people">{t.people}</h2>
+      <ul>
+        {
+          people.map((p) => (
+            <li>
+              <a class="person" href={p.url} target="_blank" rel="noopener">
+                {p.name} <span class="arrow">↗</span>
+              </a>
+              <p class="roles">
+                {p.roles.join(" · ")}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+
+  <section class="contact" aria-labelledby="contact">
+    <div class="container">
+      <h2 id="contact">{t.contactLabel}</h2>
+      <p>{t.contact}</p>
+      <a class="email" href={`mailto:${email}`}>{email}</a>
+      <a class="telegram" href="https://t.me/aisafetykz" target="_blank" rel="noopener">
+        {t.joinCommunity} <span class="arrow">→</span>
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 72px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .name {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-head);
+    font-size: 1.05rem;
+    text-decoration: none;
+  }
+  .intro {
+    padding-top: clamp(48px, 10vw, 140px);
+  }
+  h1 {
+    margin: 0;
+    font-size: var(--text-display);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  h2 {
+    margin: 0 0 1.5em;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .body {
+    padding-top: clamp(48px, 7vw, 96px);
+    padding-bottom: clamp(56px, 9vw, 120px);
+  }
+  .people ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .person {
+    font-family: var(--font-head);
+    font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-decoration: none;
+  }
+  .person:hover {
+    color: var(--blue);
+  }
+  .person .arrow {
+    font-size: 0.5em;
+    vertical-align: 0.6em;
+  }
+  .roles {
+    margin: 10px 0 0;
+    color: var(--ink-soft);
+  }
+
+  .contact p {
+    margin: 0 0 16px;
+    font-size: var(--text-lead);
+  }
+  /* Navy: the colour tokens swap, so everything inside turns light on dark. */
+  .contact {
+    --paper: #0f1d36;
+    --ink: #e6f4f7;
+    --ink-soft: rgba(230, 244, 247, 0.72);
+    --blue: var(--yellow);
+    padding: clamp(56px, 9vw, 120px) 0;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .email {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    font-family: var(--font-head);
+    font-size: clamp(1.4rem, 0.9rem + 2vw, 2.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.15em;
+  }
+  .email:hover {
+    color: var(--blue);
+  }
+  .telegram {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+  .telegram:hover {
+    color: var(--ink);
+  }
+</style>

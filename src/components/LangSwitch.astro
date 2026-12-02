@@ -2,13 +2,15 @@
 // The language dropdown: the page's own language with its flag, opening onto
 // every language the site has. A <details>, so it works without script; the
 // script only closes it on a click elsewhere or Escape.
-import { HOME, LANGS, NAMES, STRINGS, type Lang } from "../i18n";
+import { LANGS, NAMES, PATHS, STRINGS, type Lang, type Page } from "../i18n";
 
 interface Props {
   lang: Lang;
+  // The page whose other versions it lists.
+  page?: Page;
 }
 
-const { lang } = Astro.props;
+const { lang, page = "home" } = Astro.props;
 const current = NAMES[lang];
 ---
 
@@ -24,7 +26,7 @@ const current = NAMES[lang];
     {
       LANGS.map((l) => (
         <li>
-          <a href={HOME[l]} hreflang={l} lang={l} aria-current={l === lang ? "page" : undefined}>
+          <a href={PATHS[page][l]} hreflang={l} lang={l} aria-current={l === lang ? "page" : undefined}>
             <img class="flag" src={NAMES[l].flag} alt="" width="21" height="14" />
             {NAMES[l].name}
           </a>

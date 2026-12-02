@@ -3,7 +3,12 @@
 export const LANGS = ["en", "ru"] as const;
 export type Lang = (typeof LANGS)[number];
 
-export const HOME: Record<Lang, string> = { en: "/", ru: "/ru/" };
+// Where each page lives in each language.
+export const PATHS = {
+  home: { en: "/", ru: "/ru/" },
+  about: { en: "/about/", ru: "/ru/about/" },
+} satisfies Record<string, Record<Lang, string>>;
+export type Page = keyof typeof PATHS;
 
 // Each language as the switch lists it, in its own words.
 export const NAMES: Record<Lang, { name: string; short: string; flag: string }> = {
@@ -28,6 +33,13 @@ export const STRINGS = {
     nextToken: "next token",
     footer: "Footer",
     language: "Language",
+    about: "About",
+    aboutDescription: "Who is behind AI Safety Kazakhstan.",
+    people: "People",
+    founder: "Founder",
+    researcher: "Independent AI safety researcher",
+    contact: "Please contact us at",
+    contactLabel: "Contact",
     // GPT-2's tokens (r50k_base).
     prompt: [
       ["Making", 23874],
@@ -56,6 +68,13 @@ export const STRINGS = {
     nextToken: "следующий токен",
     footer: "Контакты",
     language: "Язык",
+    about: "О нас",
+    aboutDescription: "Кто стоит за AI Safety Kazakhstan.",
+    people: "Люди",
+    founder: "Основатель",
+    researcher: "Независимый исследователь безопасности ИИ",
+    contact: "Пишите нам на",
+    contactLabel: "Связаться",
     // GPT-2 splits Russian into bytes, so these are GPT-4o's (o200k_base),
     // which still splits ИИ in two.
     prompt: [
