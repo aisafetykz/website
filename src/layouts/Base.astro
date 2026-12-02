@@ -18,7 +18,8 @@ const { lang, page = "home", noindex = false } = Astro.props;
 const { name: siteName, imageAlt, locale } = STRINGS[lang];
 const title = Astro.props.title ? `${Astro.props.title} · ${siteName}` : siteName;
 const description = Astro.props.description ?? STRINGS[lang].description;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// From PATHS, not the build path, which ends in .html (see astro.config.mjs).
+const canonical = new URL(PATHS[page][lang], Astro.site).href;
 const others = LANGS.filter((l) => l !== lang);
 
 const organization = {

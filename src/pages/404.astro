@@ -1,6 +1,6 @@
 ---
 // The page for addresses that lead nowhere. There is one 404 for the whole
-// site, so it is set in English and turns Russian under /ru/.
+// site, so it is set in English and turns Russian under /ru.
 import Base from "../layouts/Base.astro";
 import { PATHS, STRINGS } from "../i18n";
 
@@ -31,8 +31,8 @@ const ru = {
 </Base>
 
 <script>
-  // Russian under /ru/.
-  if (location.pathname.startsWith("/ru/")) {
+  // Russian under /ru.
+  if (/^\/ru(\/|$)/.test(location.pathname)) {
     const ru = JSON.parse(document.querySelector<HTMLElement>("[data-lost]")!.dataset.ru!);
     document.documentElement.lang = "ru";
     document.title = ru.doc;

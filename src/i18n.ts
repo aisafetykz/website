@@ -1,13 +1,14 @@
-// The site's words in each language. English lives at /, Russian at /ru/.
+// The site's words in each language. English lives at /, Russian at /ru.
 
 export const LANGS = ["en", "ru"] as const;
 export type Lang = (typeof LANGS)[number];
 
 // Where each page lives in each language.
 export const PATHS = {
-  home: { en: "/", ru: "/ru/" },
-  about: { en: "/about/", ru: "/ru/about/" },
-  start: { en: "/start/", ru: "/ru/start/" },
+  // No trailing slashes (see astro.config.mjs).
+  home: { en: "/", ru: "/ru" },
+  about: { en: "/about", ru: "/ru/about" },
+  start: { en: "/start", ru: "/ru/start" },
 } satisfies Record<string, Record<Lang, string>>;
 export type Page = keyof typeof PATHS;
 

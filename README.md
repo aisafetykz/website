@@ -8,10 +8,10 @@ bun run dev      # http://localhost:4321
 bun run build    # static output in dist/
 ```
 
-- Page: `src/components/Home.astro`, served in English at `/` and in Russian at `/ru/` (`src/pages/`)
-- About page: `src/components/About.astro`, at `/about/` and `/ru/about/`; each page's paths are in `PATHS` in `src/i18n.ts`
-- Start here: `src/components/Start.astro`, at `/start/` and `/ru/start/`; the reading list is `src/resources.ts`
-- Not found: `src/pages/404.astro`, one page for both languages (it turns Russian under `/ru/`)
+- Page: `src/components/Home.astro`, served in English at `/` and in Russian at `/ru` (`src/pages/`)
+- About page: `src/components/About.astro`, at `/about` and `/ru/about`; each page's paths are in `PATHS` in `src/i18n.ts`
+- Start here: `src/components/Start.astro`, at `/start` and `/ru/start`; the reading list is `src/resources.ts`
+- Not found: `src/pages/404.astro`, one page for both languages (it turns Russian under `/ru`)
 - Words in each language: `src/i18n.ts`; the tower's hidden prompts are in `src/baiterek/client.ts`
 - Hero, footer, layout: `src/components/`, `src/layouts/Base.astro`
 - Colours and fonts: `src/styles/global.css`
