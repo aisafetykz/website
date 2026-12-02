@@ -4,7 +4,7 @@ import Base from "../layouts/Base.astro";
 import Hero from "./Hero.astro";
 import NextToken from "./NextToken.astro";
 import LangSwitch from "./LangSwitch.astro";
-import { STRINGS, type Lang } from "../i18n";
+import { PATHS, STRINGS, type Lang } from "../i18n";
 
 interface Props {
   lang: Lang;
@@ -28,6 +28,7 @@ const t = STRINGS[lang];
       <p class="lede">{t.lede}</p>
       <div class="actions">
         <a class="btn" href="https://t.me/aisafetykz" target="_blank" rel="noopener">{t.joinCommunity} <span class="arrow">→</span></a>
+        <a class="btn ghost" href={PATHS.start[lang]}>{t.start}</a>
       </div>
     </div>
   </Hero>
@@ -55,5 +56,15 @@ const t = STRINGS[lang];
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
+  }
+  /* The second action: an outline beside the navy one. */
+  .ghost {
+    background: transparent;
+    color: var(--ink);
+  }
+  .ghost:hover {
+    background: transparent;
+    border-color: var(--blue);
+    color: var(--blue);
   }
 </style>
