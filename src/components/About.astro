@@ -12,22 +12,26 @@ interface Props {
 const { lang } = Astro.props;
 const t = STRINGS[lang];
 
-const people = [{ name: "Alisher Yeginbay", roles: [t.founder, t.researcher], url: "https://yeginbay.com" }];
+const people = [
+  { name: "Alisher Yeginbay", roles: [t.founder, t.researcher], url: "https://yeginbay.com" },
+  { name: "Parassat Amanzhol", roles: [t.coOrganizer, t.nuMathStudent], url: "https://www.linkedin.com/in/parassat-amanzhol-75a05a201/" },
+];
 
-const person = {
+const organization = { "@type": "Organization", name: t.name, url: new URL(PATHS.home[lang], Astro.site).href };
+const persons = people.map((p) => ({
   "@context": "https://schema.org",
   "@type": "Person",
-  name: people[0].name,
-  jobTitle: people[0].roles,
-  url: people[0].url,
-  memberOf: { "@type": "Organization", name: t.name, url: new URL(PATHS.home[lang], Astro.site).href },
-};
+  name: p.name,
+  jobTitle: p.roles,
+  url: p.url,
+  memberOf: organization,
+}));
 
 const email = "hello@aisafetykz.org";
 ---
 
 <Base lang={lang} page="about" title={t.about} description={t.aboutDescription}>
-  <script type="application/ld+json" set:html={JSON.stringify(person)} />
+  <script type="application/ld+json" set:html={JSON.stringify(persons)} />
 
   <header class="container top">
     <a class="name" href={PATHS.home[lang]}>
@@ -118,6 +122,9 @@ const email = "hello@aisafetykz.org";
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  .people li + li {
+    margin-top: 40px;
   }
   .person {
     font-family: var(--font-head);
