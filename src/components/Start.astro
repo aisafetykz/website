@@ -3,7 +3,7 @@
 // reading list for newcomers (src/resources.ts). Light blue like the about
 // page, ending on the same navy band, here pointing to the community.
 import Base from "../layouts/Base.astro";
-import LangSwitch from "./LangSwitch.astro";
+import Header from "./Header.astro";
 import { PATHS, STRINGS, type Lang } from "../i18n";
 import { SECTIONS } from "../resources";
 
@@ -16,13 +16,7 @@ const t = STRINGS[lang];
 ---
 
 <Base lang={lang} page="start" title={t.start} description={t.startDescription}>
-  <header class="container top">
-    <a class="name" href={PATHS.home[lang]}>
-      <img src="/logo.svg" alt="" width="28" height="28" />
-      {t.name}
-    </a>
-    <LangSwitch lang={lang} page="start" />
-  </header>
+  <Header lang={lang} page="start" />
 
   <div class="container intro">
     <h1>{t.start}</h1>
@@ -58,7 +52,7 @@ const t = STRINGS[lang];
     <div class="container">
       <h2 id="next">{t.nextStep}</h2>
       <p>{t.nextText}</p>
-      <a class="btn" href="https://t.me/aisafetykz" target="_blank" rel="noopener">
+      <a class="btn" href={PATHS.join[lang]}>
         {t.joinCommunity} <span class="arrow">→</span>
       </a>
     </div>
@@ -66,23 +60,6 @@ const t = STRINGS[lang];
 </Base>
 
 <style>
-  .top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    min-height: 72px;
-    padding-top: 16px;
-    padding-bottom: 16px;
-  }
-  .name {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-head);
-    font-size: 1.05rem;
-    text-decoration: none;
-  }
   .intro {
     padding-top: clamp(48px, 10vw, 140px);
   }

@@ -3,7 +3,7 @@
 import Base from "../layouts/Base.astro";
 import Hero from "./Hero.astro";
 import NextToken from "./NextToken.astro";
-import LangSwitch from "./LangSwitch.astro";
+import Header from "./Header.astro";
 import { PATHS, STRINGS, type Lang } from "../i18n";
 
 interface Props {
@@ -17,21 +17,27 @@ const t = STRINGS[lang];
 <Base lang={lang}>
   <Hero label={t.towerLabel}>
     <h1 class="display">{t.name}</h1>
-    <div class="corner" slot="corner">
-      <LangSwitch lang={lang} />
-      <a class="btn join" href="https://t.me/aisafetykz" target="_blank" rel="noopener">{t.join}</a>
-    </div>
+    <Header slot="corner" lang={lang} home />
     <p slot="statement">
       <NextToken prompt={t.prompt} candidates={t.candidates} label={t.nextToken} />
     </p>
     <div slot="aside">
       <p class="lede">{t.lede}</p>
       <div class="actions">
-        <a class="btn" href="https://t.me/aisafetykz" target="_blank" rel="noopener">{t.joinCommunity} <span class="arrow">→</span></a>
-        <a class="btn ghost" href={PATHS.start[lang]}>{t.start}</a>
+        <a class="btn" href={PATHS.join[lang]}>{t.joinCommunity} <span class="arrow">→</span></a>
+        <a class="link" href={PATHS.start[lang]}>{t.start} <span class="arrow">→</span></a>
       </div>
     </div>
   </Hero>
+
+  <section class="study" aria-labelledby="study">
+    <div class="container">
+      <h2 id="study">{t.studyLabel}</h2>
+      <p class="title">{t.studyTitle}</p>
+      <p class="text">{t.studyText}</p>
+      <a class="btn" href={PATHS.join[lang]}>{t.signUp} <span class="arrow">→</span></a>
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -43,28 +49,48 @@ const t = STRINGS[lang];
     /* Trims the line's top space, so the capitals can line up with the header. */
     text-box: trim-both cap alphabetic;
   }
-  .corner {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-  }
-  .join {
-    min-height: 40px;
-    padding: 0.4em 1.1em;
-  }
   .actions {
     display: flex;
-    gap: 12px;
+    align-items: center;
+    gap: 12px 24px;
     flex-wrap: wrap;
   }
-  /* The second action: an outline beside the navy one. */
-  .ghost {
-    background: transparent;
-    color: var(--ink);
+  /* The second action: a plain link beside the navy button. */
+  .link {
+    font-weight: 500;
+    text-decoration: none;
   }
-  .ghost:hover {
-    background: transparent;
-    border-color: var(--blue);
+  .link:hover {
     color: var(--blue);
+  }
+
+  /* On the same paper as the hero, set off from it by a hairline. */
+  .study {
+    padding: clamp(56px, 9vw, 120px) 0;
+    border-top: 1px solid var(--line);
+  }
+  .study h2 {
+    margin: 0 0 1.5em;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .study .title {
+    max-width: 18em;
+    margin: 0 0 0.6em;
+    font-family: var(--font-head);
+    font-size: clamp(1.9rem, 1rem + 3vw, 3.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .study .text {
+    max-width: 38em;
+    margin: 0 0 32px;
+    font-size: var(--text-lead);
+    color: var(--ink-soft);
   }
 </style>

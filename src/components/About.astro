@@ -2,7 +2,7 @@
 // The about page, in either language (see src/i18n.ts): who runs the community.
 // On the light blue paper, with the contact as a full-width navy band.
 import Base from "../layouts/Base.astro";
-import LangSwitch from "./LangSwitch.astro";
+import Header from "./Header.astro";
 import { PATHS, STRINGS, type Lang } from "../i18n";
 
 interface Props {
@@ -33,13 +33,7 @@ const email = "hello@aisafetykz.org";
 <Base lang={lang} page="about" title={t.about} description={t.aboutDescription}>
   <script type="application/ld+json" set:html={JSON.stringify(persons)} />
 
-  <header class="container top">
-    <a class="name" href={PATHS.home[lang]}>
-      <img src="/logo.svg" alt="" width="28" height="28" />
-      {t.name}
-    </a>
-    <LangSwitch lang={lang} page="about" />
-  </header>
+  <Header lang={lang} page="about" />
   <div class="container intro">
     <h1>{t.about}</h1>
   </div>
@@ -70,30 +64,13 @@ const email = "hello@aisafetykz.org";
       <p>{t.contact}</p>
       <a class="email" href={`mailto:${email}`}>{email}</a>
       <a class="telegram" href="https://t.me/aisafetykz" target="_blank" rel="noopener">
-        {t.joinCommunity} <span class="arrow">→</span>
+        {t.joinTelegram} <span class="arrow">↗</span>
       </a>
     </div>
   </section>
 </Base>
 
 <style>
-  .top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    min-height: 72px;
-    padding-top: 16px;
-    padding-bottom: 16px;
-  }
-  .name {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-head);
-    font-size: 1.05rem;
-    text-decoration: none;
-  }
   .intro {
     padding-top: clamp(48px, 10vw, 140px);
   }

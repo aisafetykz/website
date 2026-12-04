@@ -1,0 +1,122 @@
+---
+// The header on every page but the 404: the name, the page links, the
+// language switch and the Join button. On the homepage it goes in the hero's
+// top right corner without the name, which the hero spells out in full.
+// On phones it takes two rows: the name and Join, then the links and the
+// language switch.
+import LangSwitch from "./LangSwitch.astro";
+import { PATHS, STRINGS, type Lang, type Page } from "../i18n";
+
+interface Props {
+  lang: Lang;
+  page?: Page;
+  // The homepage's version, for the hero's corner.
+  home?: boolean;
+}
+
+const { lang, page = "home", home = false } = Astro.props;
+const t = STRINGS[lang];
+const links = [
+  { page: "start", label: t.start },
+  { page: "about", label: t.about },
+] as const;
+---
+
+<header class:list={["site-header", { container: !home, home }]}>
+  {
+    !home && (
+      <a class="name" href={PATHS.home[lang]}>
+        <img src="/logo.svg" alt="" width="28" height="28" />
+        {t.name}
+      </a>
+    )
+  }
+  <nav aria-label={t.mainNav}>
+    <ul>
+      {
+        links.map((l) => (
+          <li>
+            <a href={PATHS[l.page][lang]} aria-current={l.page === page ? "page" : undefined}>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <div class="lang"><LangSwitch lang={lang} page={page} /></div>
+  <a class="btn join" href={PATHS.join[lang]} aria-current={page === "join" ? "page" : undefined}>{t.join}</a>
+</header>
+
+<style>
+  .site-header {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    grid-template-areas: "name links lang join";
+    align-items: center;
+    gap: 8px 24px;
+  }
+  .site-header:not(.home) {
+    min-height: 72px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .name {
+    grid-area: name;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-head);
+    font-size: 1.05rem;
+    text-decoration: none;
+  }
+  nav {
+    grid-area: links;
+  }
+  ul {
+    display: flex;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  nav a {
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+  nav a:hover,
+  nav a[aria-current] {
+    color: var(--ink);
+  }
+  nav a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+  .lang {
+    grid-area: lang;
+  }
+  .join {
+    grid-area: join;
+    min-height: 40px;
+    padding: 0.4em 1.1em;
+  }
+
+  /* Phones: the name and Join, then the links and the language switch. */
+  @media (max-width: 640px) {
+    .site-header {
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "name join"
+        "links lang";
+      column-gap: 16px;
+    }
+    ul {
+      gap: 20px;
+    }
+    .join {
+      justify-self: end;
+    }
+  }
+</style>
