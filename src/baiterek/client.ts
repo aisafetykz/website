@@ -389,6 +389,9 @@ export async function mount(root: HTMLElement) {
     }
     if (layer !== told) tell(layer);
     gl.uniform1f(uniform("uTime"), still ? 0 : now / 1000);
+    // How far the hero has scrolled out of view: it comes apart as it goes.
+    const { top, height } = root.getBoundingClientRect();
+    gl.uniform1f(uniform("uScroll"), still ? 0 : Math.max(0, Math.min(1, -top / height)));
     // With reduced motion the tower is simply there, fully grown.
     gl.uniform1f(uniform("uGrow"), still ? 1e3 : Math.max(0, now - planted) / 1000);
     gl.clearColor(0, 0, 0, 0);

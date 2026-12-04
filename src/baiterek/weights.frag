@@ -25,7 +25,9 @@
 // and flies on.
 //
 // The tower arrives the way the legend has it: the tree of life grows up
-// from the ground, and then the golden egg appears in its crown.
+// from the ground, and then the golden egg appears in its crown. Scrolled
+// away, it comes apart again: its columns drift up, each at its own pace,
+// and the weights flare and go out, the top first.
 precision highp float;
 
 const int SIGNALS = 8;
@@ -58,6 +60,7 @@ uniform vec2 uPrompt;   // the row the prompt is set on, and how many rows each 
 uniform vec3 uSphere;   // the sphere's centre, and one tower unit, device px
 uniform float uTime;
 uniform float uGrow;    // seconds since the tower began to grow
+uniform float uScroll;  // how far the hero has scrolled out of view, 0 to 1
 uniform vec4 uKeepOuts[KEEP_OUTS]; // each line of text and each button: left, top, right, bottom
 uniform vec3 uPointer;  // the spot that follows the pointer: x, y, and how present it is
 uniform vec2 uTail;     // where the spot was a moment ago
@@ -162,6 +165,12 @@ void main() {
   // a tail that thins toward where it has been.
   vec2 head = p - uPointer.xy;
   vec2 q = p - head * uPointer.z * exp(-dot(head, head) / (uRadius * uRadius * 0.5)) * 0.25;
+  // Where the cell sits on the page, before the art drifts.
+  vec2 onPage = (floor(p / uCell) + 0.5) * uCell;
+  // Scrolling away, each column drifts up a whole cell at a time, at its own
+  // pace, so the grid stays a grid.
+  float leaving = uScroll * uScroll;
+  q.y += floor(leaving * (6.0 + 30.0 * hash(vec2(floor(q.x / uCell.x), 41.0)))) * uCell.y;
 
   vec2 cell = floor(q / uCell);
   vec2 inCell = fract(q / uCell);
@@ -217,7 +226,7 @@ void main() {
   // quite sits under a letter and there is no visible edge.
   float clear = 1.0;
   for (int i = 0; i < KEEP_OUTS; i++) {
-    vec2 outside = max(uKeepOuts[i].xy - centre, centre - uKeepOuts[i].zw) / uSphere.z;
+    vec2 outside = max(uKeepOuts[i].xy - onPage, onPage - uKeepOuts[i].zw) / uSphere.z;
     float gap = length(max(outside, 0.0)) + min(max(outside.x, outside.y), 0.0);
     clear = min(clear, smoothstep(0.0, 0.12, gap));
   }
@@ -274,6 +283,11 @@ void main() {
   vec2 nextTurns = (into - vec2(nextShows, until + 0.5 * shows)) / 0.25;
   float nextTurning = inNext * max(exp(-nextTurns.x * nextTurns.x), exp(-nextTurns.y * nextTurns.y));
   fresh = mix(fresh, 1.0 - smoothstep(0.0, 1.0, sphereAge), isSphere);
+  // Scrolling away, each cell flares like new growth and goes out, the
+  // higher ones sooner.
+  float goneAt = 0.2 + 0.45 * hash(cell + 31.0) + 0.25 * clamp(centre.y / uRes.y, 0.0, 1.0);
+  float gone = step(goneAt, uScroll);
+  fresh = max(fresh, smoothstep(goneAt - 0.15, goneAt, uScroll) * (1.0 - gone));
 
   // Light: the sphere is a ball and the trunk a column, lit from the upper
   // left, or from the pointer while it is over the page.
@@ -401,6 +415,6 @@ void main() {
   color = mix(color, uInk, nextLetter);
   alpha = mix(alpha, 1.0, max(letter, nextLetter));
 
-  alpha *= number * fade;
+  alpha *= number * fade * (1.0 - gone);
   outColor = vec4(color * alpha, alpha);
 }
