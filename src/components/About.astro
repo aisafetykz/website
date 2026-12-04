@@ -3,6 +3,10 @@
 // On the light blue paper, ending on the contact.
 import Base from "../layouts/Base.astro";
 import Header from "./Header.astro";
+import { Image } from "astro:assets";
+import alisher from "../assets/people/alisher.jpg";
+import parassat from "../assets/people/parassat.jpg";
+import malika from "../assets/people/malika.jpg";
 import { PATHS, STRINGS, type Lang } from "../i18n";
 
 interface Props {
@@ -12,9 +16,13 @@ interface Props {
 const { lang } = Astro.props;
 const t = STRINGS[lang];
 
+// Each person's photo, cropped to the same face size in src/assets/people.
+const showPhotos = true;
+
 const people = [
-  { name: "Alisher Yeginbay", roles: [t.founder, t.researcher], url: "https://yeginbay.com" },
-  { name: "Parassat Amanzhol", roles: [t.coOrganizer, t.nuMathStudent], url: "https://www.linkedin.com/in/parassat-amanzhol-75a05a201/" },
+  { name: "Alisher Yeginbay", photo: alisher, roles: [t.founder, t.researcher], url: "https://yeginbay.com" },
+  { name: "Parassat Amanzhol", photo: parassat, roles: [t.coOrganizer, t.nuMathStudent], url: "https://www.linkedin.com/in/parassat-amanzhol-75a05a201/" },
+  { name: "Malika Meiramova", photo: malika, roles: [t.coOrganizer, t.nuCsStudent], url: "https://www.linkedin.com/in/malika-meiramova164/" },
 ];
 
 const organization = { "@type": "Organization", name: t.name, url: new URL(PATHS.home[lang], Astro.site).href };
@@ -45,12 +53,15 @@ const email = "hello@aisafetykz.org";
         {
           people.map((p) => (
             <li>
+              {showPhotos && <Image class="photo" src={p.photo} alt="" width={96} height={96} densities={[1, 2, 3]} />}
+              <div>
               <a class="person" href={p.url} target="_blank" rel="noopener">
                 {p.name} <span class="arrow">↗</span>
               </a>
               <p class="roles">
                 {p.roles.join(" · ")}
               </p>
+              </div>
             </li>
           ))
         }
@@ -100,8 +111,20 @@ const email = "hello@aisafetykz.org";
     padding: 0;
     list-style: none;
   }
+  .people li {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
   .people li + li {
-    margin-top: 40px;
+    margin-top: 32px;
+  }
+  .photo {
+    flex: none;
+    width: 96px;
+    height: 96px;
+    border-radius: 12%;
+    object-fit: cover;
   }
   .person {
     font-family: var(--font-head);
