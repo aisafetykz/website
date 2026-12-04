@@ -1,3 +1,11 @@
+/* Self-hosted fonts, split by script: a page downloads only the subsets
+   (Latin, Cyrillic) its text uses. */
+@import "@fontsource-variable/source-serif-4/opsz.css";
+@import "@fontsource/eb-garamond/400.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/inter/600.css";
+
 /* Quiet and editorial: pale sky paper, navy ink, one touch of steppe gold. */
 :root {
   --paper: #e6f4f7; /* a pale take on the sky blue of the flag */
@@ -8,7 +16,7 @@
   --yellow: #f2b42e;
   --yellow-soft: #f7dd97;
 
-  --font-body: "Source Serif 4", Georgia, serif;
+  --font-body: "Source Serif 4 Variable", Georgia, serif;
   --font-head: "EB Garamond", Garamond, Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --font-brand: "Inter", system-ui, sans-serif; /* the name beside the logo */
