@@ -45,7 +45,11 @@ const columns = [
         <img src="/logo.svg" alt="" width="28" height="28" />
         {t.name}
       </a>
-      <p class="copyright">© {new Date().getFullYear()} {t.name}</p>
+      <p class="copyright">© <span data-year>{new Date().getFullYear()}</span> {t.name}</p>
+      {/* The year above is the build's; this keeps it current between deploys. */}
+      <script is:inline>
+        document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+      </script>
     </div>
     <nav class="columns" aria-label={t.footer}>
       {
