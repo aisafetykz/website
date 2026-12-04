@@ -20,9 +20,9 @@ const t = STRINGS[lang];
 const showPhotos = true;
 
 const people = [
-  { name: "Alisher Yeginbay", photo: alisher, roles: [t.founder, t.researcher], url: "https://yeginbay.com" },
-  { name: "Parassat Amanzhol", photo: parassat, roles: [t.coOrganizer, t.nuMathStudent], url: "https://www.linkedin.com/in/parassat-amanzhol-75a05a201/" },
-  { name: "Malika Meiramova", photo: malika, roles: [t.coOrganizer, t.nuCsStudent], url: "https://www.linkedin.com/in/malika-meiramova164/" },
+  { name: "Alisher Yeginbay", photo: alisher, roles: [t.founder, t.researcher], url: "https://yeginbay.com", link: "yeginbay.com" },
+  { name: "Parassat Amanzhol", photo: parassat, roles: [t.coOrganizer, t.nuMathStudent], url: "https://www.linkedin.com/in/parassat-amanzhol-75a05a201/", link: "LinkedIn" },
+  { name: "Malika Meiramova", photo: malika, roles: [t.coOrganizer, t.nuCsStudent], url: "https://www.linkedin.com/in/malika-meiramova164/", link: "LinkedIn" },
 ];
 
 const organization = { "@type": "Organization", name: t.name, url: new URL(PATHS.home[lang], Astro.site).href };
@@ -55,12 +55,13 @@ const email = "hello@aisafetykz.org";
             <li>
               {showPhotos && <Image class="photo" src={p.photo} alt="" width={96} height={96} densities={[1, 2, 3]} />}
               <div>
-              <a class="person" href={p.url} target="_blank" rel="noopener">
-                {p.name} <span class="arrow">↗</span>
-              </a>
+              <p class="person">{p.name}</p>
               <p class="roles">
                 {p.roles.join(" · ")}
               </p>
+              <a class="link" href={p.url} target="_blank" rel="noopener">
+                {p.link} <span class="arrow">↗</span>
+              </a>
               </div>
             </li>
           ))
@@ -127,22 +128,25 @@ const email = "hello@aisafetykz.org";
     object-fit: cover;
   }
   .person {
+    margin: 0;
     font-family: var(--font-head);
     font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
     line-height: 1.15;
     letter-spacing: -0.015em;
     text-decoration: none;
   }
-  .person:hover {
-    color: var(--blue);
-  }
-  .person .arrow {
-    font-size: 0.5em;
-    vertical-align: 0.6em;
-  }
   .roles {
-    margin: 10px 0 0;
+    margin: 8px 0 0;
     color: var(--ink-soft);
+  }
+  .link {
+    display: inline-block;
+    margin-top: 4px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .link:hover {
+    color: var(--blue);
   }
 
   .contact p {
