@@ -9,6 +9,7 @@ export const PATHS = {
   home: { en: "/", ru: "/ru" },
   about: { en: "/about", ru: "/ru/about" },
   start: { en: "/start", ru: "/ru/start" },
+  join: { en: "/join", ru: "/ru/join" },
 } satisfies Record<string, Record<Lang, string>>;
 export type Page = keyof typeof PATHS;
 
@@ -31,6 +32,9 @@ export const STRINGS = {
     towerLabel: "The Baiterek tower in Astana, drawn out of rows of numbers.",
     join: "Join",
     joinCommunity: "Join the community",
+    joinDescription: "Join AI Safety Kazakhstan: tell us a little about yourself and we will be in touch.",
+    joinLede: "Tell us a little about yourself and we will be in touch.",
+    openForm: "Open the form",
     lede: "A community in Kazakhstan working to reduce catastrophic and existential risks from advanced AI.",
     nextToken: "next token",
     footer: "Footer",
@@ -81,6 +85,9 @@ export const STRINGS = {
     towerLabel: "Монумент Байтерек в Астане, нарисованный рядами чисел.",
     join: "Вступить",
     joinCommunity: "Вступить в сообщество",
+    joinDescription: "Вступить в AI Safety Kazakhstan: расскажите немного о себе, и мы свяжемся с вами.",
+    joinLede: "Расскажите немного о себе, и мы свяжемся с вами.",
+    openForm: "Открыть форму",
     lede: "Сообщество в Казахстане, которое работает над снижением катастрофических и экзистенциальных рисков от продвинутого ИИ.",
     nextToken: "следующий токен",
     footer: "Контакты",

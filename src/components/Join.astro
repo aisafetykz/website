@@ -1,0 +1,125 @@
+---
+// The join page, in either language (see src/i18n.ts): the sign-up form,
+// hosted on Tally and embedded here. The form asks for its own language
+// (English, Russian or Kazakh) on its first page.
+import Base from "../layouts/Base.astro";
+import LangSwitch from "./LangSwitch.astro";
+import { PATHS, STRINGS, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = STRINGS[lang];
+
+const form = "https://tally.so/r/zEDEAq";
+// Tally's standard embed: no title (the page has its own), on our paper,
+// growing to fit each page of the form.
+const embed = "https://tally.so/embed/zEDEAq?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1";
+---
+
+<Base lang={lang} page="join" title={t.join} description={t.joinDescription}>
+  <header class="container top">
+    <a class="name" href={PATHS.home[lang]}>
+      <img src="/logo.svg" alt="" width="28" height="28" />
+      {t.name}
+    </a>
+    <LangSwitch lang={lang} page="join" />
+  </header>
+
+  <div class="container intro">
+    <h1>{t.join}</h1>
+    <p class="lede">{t.joinLede}</p>
+  </div>
+
+  <div class="container body">
+    <iframe
+      data-tally-src={embed}
+      loading="lazy"
+      width="100%"
+      height="400"
+      frameborder="0"
+      marginheight="0"
+      marginwidth="0"
+      title={t.joinCommunity}></iframe>
+    <noscript>
+      <a class="fallback" href={form} target="_blank" rel="noopener">{t.openForm} <span class="arrow">↗</span></a>
+    </noscript>
+  </div>
+</Base>
+
+<!-- Tally's embed script: loads the iframe and keeps its height in step with the form. -->
+<script is:inline>
+  (function () {
+    var w = "https://tally.so/widgets/embed.js";
+    var load = function () {
+      if (typeof Tally !== "undefined") {
+        Tally.loadEmbeds();
+      } else {
+        document.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function (e) {
+          e.src = e.dataset.tallySrc;
+        });
+      }
+    };
+    if (typeof Tally !== "undefined") {
+      load();
+    } else if (!document.querySelector('script[src="' + w + '"]')) {
+      var s = document.createElement("script");
+      s.src = w;
+      s.onload = load;
+      s.onerror = load;
+      document.body.appendChild(s);
+    }
+  })();
+</script>
+
+<style>
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 72px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .name {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-head);
+    font-size: 1.05rem;
+    text-decoration: none;
+  }
+  .intro {
+    padding-top: clamp(48px, 10vw, 140px);
+  }
+  h1 {
+    margin: 0 0 0.35em;
+    font-size: var(--text-display);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .intro .lede {
+    margin: 0;
+  }
+
+  .body {
+    padding-top: clamp(32px, 5vw, 64px);
+    padding-bottom: clamp(56px, 9vw, 120px);
+  }
+  iframe {
+    display: block;
+    max-width: 44rem;
+    border: 0;
+  }
+  .fallback {
+    font-family: var(--font-head);
+    font-size: clamp(1.4rem, 1rem + 1.4vw, 2rem);
+    text-decoration: none;
+  }
+  .fallback:hover {
+    color: var(--blue);
+  }
+</style>
