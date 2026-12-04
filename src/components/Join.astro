@@ -49,6 +49,25 @@ const embed = "https://tally.so/embed/zEDEAq?alignLeft=1&hideTitle=1&transparent
 <script is:inline>
   (function () {
     var w = "https://tally.so/widgets/embed.js";
+    // Hand where the visitor came from (e.g. ?ref=dsmlkz) on to the form, so
+    // Tally records it in any hidden field of the same name: this page's own
+    // query first, then what Base.astro saved from the page they landed on.
+    var query = new URLSearchParams(location.search);
+    try {
+      var saved = JSON.parse(localStorage.getItem("source") || "null");
+      if (saved && Date.now() - saved.t < 30 * 864e5) {
+        new URLSearchParams(saved.q).forEach(function (v, k) {
+          if (!query.has(k)) query.set(k, v);
+        });
+      }
+    } catch (e) {}
+    document.querySelectorAll("iframe[data-tally-src]").forEach(function (e) {
+      var src = new URL(e.dataset.tallySrc);
+      query.forEach(function (v, k) {
+        if (!src.searchParams.has(k)) src.searchParams.set(k, v);
+      });
+      e.dataset.tallySrc = src.toString();
+    });
     var load = function () {
       if (typeof Tally !== "undefined") {
         Tally.loadEmbeds();
