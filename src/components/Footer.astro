@@ -91,7 +91,9 @@ const columns = [
     gap: 28px 48px;
     padding-top: clamp(32px, 5vw, 48px);
     padding-bottom: clamp(24px, 3vw, 32px);
-    font-size: 0.95rem;
+    /* Three sizes: the name, the links, and the small print, which the
+       column titles and where we are share as one label style. */
+    font-size: 0.9rem;
   }
   .brand {
     grid-area: brand;
@@ -102,7 +104,7 @@ const columns = [
   }
   .copyright {
     margin: 0;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     color: var(--ink-soft);
   }
   .name {
@@ -122,19 +124,23 @@ const columns = [
     flex-wrap: wrap;
     gap: 28px clamp(40px, 6vw, 80px);
   }
-  h2 {
-    margin: 0 0 10px;
+  h2,
+  .made {
+    margin: 0;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--ink-soft);
+    color: var(--ink);
+  }
+  h2 {
+    margin-bottom: 12px;
   }
   ul {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -154,13 +160,6 @@ const columns = [
      for. */
   .made {
     grid-area: made;
-    margin: 0;
-    color: var(--ink);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
   }
 
   @media (max-width: 640px) {

@@ -1,6 +1,6 @@
 ---
 // The about page, in either language (see src/i18n.ts): who runs the community.
-// On the light blue paper, with the contact as a full-width navy band.
+// On the light blue paper, ending on the contact.
 import Base from "../layouts/Base.astro";
 import Header from "./Header.astro";
 import { PATHS, STRINGS, type Lang } from "../i18n";
@@ -126,15 +126,10 @@ const email = "hello@aisafetykz.org";
     margin: 0 0 16px;
     font-size: var(--text-lead);
   }
-  /* Navy: the colour tokens swap, so everything inside turns light on dark. */
+  /* On the same paper as the page, set off by a hairline. */
   .contact {
-    --paper: #0f1d36;
-    --ink: #e6f4f7;
-    --ink-soft: rgba(230, 244, 247, 0.72);
-    --blue: var(--yellow);
     padding: clamp(56px, 9vw, 120px) 0;
-    background: var(--paper);
-    color: var(--ink);
+    border-top: 1px solid var(--line);
   }
   .email {
     display: block;
