@@ -11,6 +11,7 @@
   --font-body: "Source Serif 4", Georgia, serif;
   --font-head: "EB Garamond", Garamond, Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --font-brand: "Inter", system-ui, sans-serif; /* the name beside the logo */
 
   --gutter: clamp(20px, 5vw, 64px);
   --radius: 10px;
