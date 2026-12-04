@@ -7,6 +7,7 @@ import { Image } from "astro:assets";
 import alisher from "../assets/people/alisher.jpg";
 import parassat from "../assets/people/parassat.jpg";
 import malika from "../assets/people/malika.jpg";
+import dsml from "../assets/partners/dsml.svg";
 import { PATHS, STRINGS, type Lang } from "../i18n";
 
 interface Props {
@@ -25,8 +26,8 @@ const people = [
   { name: "Malika Meiramova", photo: malika, roles: [t.coOrganizer, t.nuCsStudent], url: "https://www.linkedin.com/in/malika-meiramova164/", link: "LinkedIn" },
 ];
 
-// Logos go in src/assets/partners; a partner without one shows its name alone.
-const partners = [{ name: "DSML.kz", role: t.infoPartner, url: "https://dsml.kz" }];
+// Logos go in src/assets/partners.
+const partners = [{ name: "DSML.kz", logo: dsml, role: t.infoPartner, url: "https://dsml.kz" }];
 
 const organization = { "@type": "Organization", name: t.name, url: new URL(PATHS.home[lang], Astro.site).href };
 const persons = people.map((p) => ({
@@ -78,6 +79,7 @@ const email = "hello@aisafetykz.org";
         {
           partners.map((p) => (
             <li>
+              <Image class="logo" src={p.logo} alt="" height={40} />
               <a class="partner" href={p.url} target="_blank" rel="noopener">
                 {p.name} <span class="arrow">↗</span>
               </a>
@@ -175,6 +177,17 @@ const email = "hello@aisafetykz.org";
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  .partners li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+  .logo {
+    width: auto;
+    height: 40px;
+    margin-right: 6px;
   }
   .partners li + li {
     margin-top: 16px;
