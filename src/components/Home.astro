@@ -46,6 +46,9 @@ const t = STRINGS[lang];
     letter-spacing: -0.03em;
     line-height: 1.02;
     margin: 0;
+    /* Always two lines, "AI Safety / Kazakhstan", whatever the font's width:
+       on one line it reaches the middle, where the tower stands. */
+    max-width: 6em;
     /* Trims the line's top space, so the capitals can line up with the header. */
     text-box: trim-both cap alphabetic;
   }
