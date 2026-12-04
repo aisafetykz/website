@@ -1,0 +1,198 @@
+---
+// Ak Orda along the bottom of the footer, written out in weights like the
+// tower in the hero, its dome in blue and its spire in the tower's gold, on
+// a strip of steppe. A few weights change now and then; with reduced motion
+// it is still. It is decoration, so screen readers skip it.
+---
+
+<div class="ak-orda" aria-hidden="true">
+  <canvas data-ak-orda></canvas>
+</div>
+
+<script>
+  const CELL_W = 6; // CSS px, a little finer than the hero, for the detail
+  const CELL_H = 10;
+  const INK = "#33405a";
+  const GOLD = "#d9940c"; // the hero's sphere, for the spire
+  const BLUE = "#1d4f9c"; // the page's blue, for the dome
+  const DIGITS = "0123456789";
+
+  // Ak Orda, measured off a photograph of its front. In building widths `b`
+  // from its centre (x) and up from the ground (y), drawn on a mask: the
+  // stone white, the dome blue and the spire red, to pick them out. Glass
+  // and railings are cut half away, so they read lighter than the stone.
+  const akOrda = (ctx: CanvasRenderingContext2D, cx: number, y0: number, b: number) => {
+    // A box from x1 to x2, from height y1 up to y2.
+    const box = (x1: number, x2: number, y1: number, y2: number) =>
+      ctx.fillRect(cx + x1 * b, y0 - y2 * b, (x2 - x1) * b, (y2 - y1) * b);
+    const both = (x1: number, x2: number, y1: number, y2: number) => {
+      box(x1, x2, y1, y2);
+      box(-x2, -x1, y1, y2);
+    };
+    const cut = (draw: () => void) => {
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
+      draw();
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#fff";
+    };
+
+    ctx.fillStyle = "#fff";
+    box(-0.5, 0.5, 0, 0.253); // the block, three storeys
+    box(-0.368, 0.368, 0.253, 0.312); // the storey set back on top
+    both(0.272, 0.483, 0.253, 0.286); // the railings on the end pavilions
+    box(-0.155, 0.155, 0, 0.325); // the round central bay, standing proud
+    box(-0.162, 0.162, 0.315, 0.334); // its cornice ring
+    box(-0.027, 0.027, 0.468, 0.508); // the lantern
+    cut(() => {
+      // Windows on the wings, in bays, on three floors.
+      for (let x = 0.19; x < 0.47; x += 0.046) {
+        for (const [y1, y2] of [[0.02, 0.07], [0.09, 0.17], [0.2, 0.235]]) both(x, x + 0.024, y1, y2);
+      }
+      // Glass between the bay's columns, and its two bands of windows.
+      for (let x = -0.14; x < 0.14; x += 0.04) box(x, x + 0.024, 0.01, 0.185);
+      box(-0.14, 0.14, 0.21, 0.24);
+      box(-0.14, 0.14, 0.265, 0.3);
+      // The railings, which are mostly air.
+      both(0.272, 0.483, 0.253, 0.286);
+    });
+
+    // The dome, a little wider than tall, in blue.
+    ctx.fillStyle = "#00f";
+    ctx.beginPath();
+    ctx.ellipse(cx, y0 - 0.334 * b, 0.129 * b, 0.134 * b, 0, Math.PI, 0);
+    ctx.fill();
+    // The spire, tapering, and the ball on its tip, in gold.
+    ctx.fillStyle = "#f00";
+    ctx.beginPath();
+    ctx.moveTo(cx - 0.013 * b, y0 - 0.508 * b);
+    ctx.lineTo(cx - 0.004 * b, y0 - 0.692 * b);
+    ctx.lineTo(cx + 0.004 * b, y0 - 0.692 * b);
+    ctx.lineTo(cx + 0.013 * b, y0 - 0.508 * b);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(cx, y0 - 0.705 * b, 0.013 * b, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+  };
+
+  // A row of weights, the way the tower writes them: "-0.4817 0.0923-1.2210".
+  const weights = (length: number) => {
+    let row = "";
+    while (row.length < length) {
+      const w = Math.random() * 2.4 - 1.2;
+      row += (w < 0 ? "-" : Math.random() < 0.5 ? " " : "") + Math.abs(w).toFixed(4);
+    }
+    return row.slice(0, length).split("");
+  };
+
+  for (const canvas of document.querySelectorAll<HTMLCanvasElement>("[data-ak-orda]")) {
+    const ctx = canvas.getContext("2d");
+    if (!ctx) continue;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mask = document.createElement("canvas");
+    const mctx = mask.getContext("2d", { willReadFrequently: true })!;
+    let cols = 0;
+    let rows = 0;
+    let cover = new Float32Array(0);
+    let gold = new Uint8Array(0);
+    let blue = new Uint8Array(0);
+    let soft = new Float32Array(0); // a fixed coin per cell, for the edges
+    let text: string[][] = [];
+
+    const layout = () => {
+      const { width, height } = canvas.getBoundingClientRect();
+      if (!width || !height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      cols = Math.ceil(width / CELL_W);
+      rows = Math.ceil(height / CELL_H);
+
+      // The palace, one mask pixel to a cell: how much of each cell it covers.
+      mask.width = cols;
+      mask.height = rows;
+      mctx.setTransform(1 / CELL_W, 0, 0, 1 / CELL_H, 0, 0);
+      mctx.clearRect(0, 0, width, height);
+      mctx.fillStyle = "#fff";
+      const ground = height - CELL_H * 2;
+      const b = Math.min((ground - CELL_H) / 0.72, width * 0.7);
+      akOrda(mctx, width / 2, ground, b);
+      // The steppe: two thin rows, half there.
+      mctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+      mctx.fillRect(0, ground, width, CELL_H * 2);
+      const data = mctx.getImageData(0, 0, cols, rows).data;
+      cover = new Float32Array(cols * rows);
+      gold = new Uint8Array(cols * rows);
+      blue = new Uint8Array(cols * rows);
+      soft = new Float32Array(cols * rows);
+      for (let i = 0; i < cols * rows; i++) {
+        const [r, g, bl, a] = [data[i * 4], data[i * 4 + 1], data[i * 4 + 2], data[i * 4 + 3]];
+        cover[i] = a / 255;
+        gold[i] = r > 150 && g < 100 && bl < 100 ? 1 : 0;
+        blue[i] = bl > 150 && r < 100 && g < 100 ? 1 : 0;
+        soft[i] = Math.random();
+      }
+      text = Array.from({ length: rows }, () => weights(cols));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    };
+
+    const draw = () => {
+      ctx.clearRect(0, 0, cols * CELL_W, rows * CELL_H);
+      ctx.font = `500 ${CELL_H * 0.82}px "IBM Plex Mono", ui-monospace, Menlo, monospace`;
+      ctx.textBaseline = "alphabetic";
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const i = r * cols + c;
+          const covered = cover[i];
+          if (covered < 0.12) continue;
+          // Solid cells read as weights; cells the palace only grazes get
+          // something light, which softens the outline.
+          const ch = covered > 0.6 ? text[r][c] : soft[i] < 0.55 ? "." : "-";
+          if (ch === " ") continue;
+          ctx.globalAlpha = gold[i] ? 0.95 : blue[i] ? 0.8 : 0.22 + 0.38 * Math.min(covered, 1);
+          ctx.fillStyle = gold[i] ? GOLD : blue[i] ? BLUE : INK;
+          ctx.fillText(ch, c * CELL_W, r * CELL_H + CELL_H * 0.8);
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    // Now and then a few digits change, as weights do.
+    let timer = 0;
+    const churn = () => {
+      const n = Math.max(4, Math.round(cols * rows * 0.004));
+      for (let k = 0; k < n; k++) {
+        const r = Math.floor(Math.random() * rows);
+        const c = Math.floor(Math.random() * cols);
+        if (DIGITS.includes(text[r][c])) text[r][c] = DIGITS[Math.floor(Math.random() * 10)];
+      }
+      draw();
+    };
+
+    document.fonts.load('500 12px "IBM Plex Mono"').catch(() => {}).then(layout);
+    new ResizeObserver(layout).observe(canvas);
+    if (!still) {
+      new IntersectionObserver(([entry]) => {
+        clearInterval(timer);
+        if (entry.isIntersecting) timer = window.setInterval(churn, 140);
+      }).observe(canvas);
+    }
+  }
+</script>
+
+<style>
+  .ak-orda {
+    /* The full width of the page, edge to edge, set apart from the footer's
+       text above. */
+    height: clamp(140px, 17vw, 240px);
+    margin-top: clamp(32px, 6vw, 80px);
+    overflow: hidden;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>
