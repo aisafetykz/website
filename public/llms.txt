@@ -5,7 +5,6 @@
 - Website: https://aisafetykz.org/ (in Russian: https://aisafetykz.org/ru)
 - Start here (reading list for newcomers): https://aisafetykz.org/start
 - About: https://aisafetykz.org/about (founder: Alisher Yeginbay, independent AI safety researcher: https://yeginbay.com; co-organizer: Parassat Amanzhol, mathematics student at Nazarbayev University: https://www.linkedin.com/in/parassat-amanzhol-75a05a201/)
-- Events (Luma): https://luma.com/aisafetykz
 - Community (Telegram): https://t.me/aisafetykz
 - LinkedIn: https://linkedin.com/company/aisafetykz
 - Instagram: https://instagram.com/aisafetykz
