@@ -25,6 +25,9 @@ const people = [
   { name: "Malika Meiramova", photo: malika, roles: [t.coOrganizer, t.nuCsStudent], url: "https://www.linkedin.com/in/malika-meiramova164/", link: "LinkedIn" },
 ];
 
+// Logos go in src/assets/partners; a partner without one shows its name alone.
+const partners = [{ name: "DSML.kz", role: t.infoPartner, url: "https://dsml.kz" }];
+
 const organization = { "@type": "Organization", name: t.name, url: new URL(PATHS.home[lang], Astro.site).href };
 const persons = people.map((p) => ({
   "@context": "https://schema.org",
@@ -63,6 +66,22 @@ const email = "hello@aisafetykz.org";
                 {p.link} <span class="arrow">↗</span>
               </a>
               </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="partners" aria-labelledby="partners">
+      <h2 id="partners">{t.partners}</h2>
+      <ul>
+        {
+          partners.map((p) => (
+            <li>
+              <a class="partner" href={p.url} target="_blank" rel="noopener">
+                {p.name} <span class="arrow">↗</span>
+              </a>
+              <span class="role">· {p.role}</span>
             </li>
           ))
         }
@@ -147,6 +166,33 @@ const email = "hello@aisafetykz.org";
   }
   .link:hover {
     color: var(--blue);
+  }
+
+  .partners {
+    margin-top: clamp(48px, 7vw, 88px);
+  }
+  .partners ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .partners li + li {
+    margin-top: 16px;
+  }
+  .partner {
+    font-family: var(--font-head);
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    text-decoration: none;
+  }
+  .partner:hover {
+    color: var(--blue);
+  }
+  .partner .arrow {
+    font-size: 0.6em;
+    vertical-align: 0.4em;
+  }
+  .role {
+    color: var(--ink-soft);
   }
 
   .contact p {
