@@ -25,7 +25,8 @@ type Candidate = [token: string, before: number, after: number];
 export const STRINGS = {
   en: {
     name: "AI Safety Kazakhstan",
-    description: "Making sure AI goes well. A community in Kazakhstan working to reduce catastrophic and existential risks from advanced AI.",
+    description: "Making sure AI goes well. A community in Astana, Kazakhstan working to reduce catastrophic and existential risks from advanced AI.",
+    keywords: "AI safety Astana, AI safety Kazakhstan, AI alignment, AI governance, AI risk, Astana, Kazakhstan",
     imageAlt:
       "AI Safety Kazakhstan in large serif letters made of numbers, beside the Baiterek tower set in the same numbers.",
     locale: "en_US",
@@ -93,7 +94,8 @@ export const STRINGS = {
   },
   ru: {
     name: "AI Safety Kazakhstan",
-    description: "Чтобы с ИИ всё было хорошо. Сообщество в Казахстане, которое работает над снижением катастрофических и экзистенциальных рисков от продвинутого ИИ.",
+    description: "Чтобы с ИИ всё было хорошо. Сообщество в Астане, Казахстан, которое работает над снижением катастрофических и экзистенциальных рисков от продвинутого ИИ.",
+    keywords: "безопасность ИИ Астана, безопасность ИИ Казахстан, AI safety Astana, AI safety Kazakhstan, согласование ИИ, риски ИИ, Астана, Казахстан",
     imageAlt:
       "AI Safety Kazakhstan крупными буквами с засечками, сложенными из чисел, рядом с монументом Байтерек из тех же чисел.",
     locale: "ru_RU",

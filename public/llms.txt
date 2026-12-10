@@ -1,6 +1,6 @@
 # AI Safety Kazakhstan
 
-> A community in Kazakhstan working to reduce catastrophic and existential risks from advanced AI.
+> A community in Astana, Kazakhstan working to reduce catastrophic and existential risks from advanced AI.
 
 - Website: https://aisafetykz.org/ (in Russian: https://aisafetykz.org/ru)
 - Start here (reading list for newcomers): https://aisafetykz.org/start

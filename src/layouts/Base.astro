@@ -26,11 +26,15 @@ const organization = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: siteName,
-  alternateName: "AI Safety KZ",
+  alternateName: ["AI Safety KZ", "AI Safety Astana"],
   url: new URL(PATHS.home[lang], Astro.site).href,
   description: STRINGS[lang].description,
   email: "hello@aisafetykz.org",
   areaServed: { "@type": "Country", name: "Kazakhstan" },
+  location: {
+    "@type": "Place",
+    address: { "@type": "PostalAddress", addressLocality: "Astana", addressCountry: "KZ" },
+  },
   founder: { "@type": "Person", name: "Alisher Yeginbay", url: "https://yeginbay.com" },
   sameAs: [
     "https://t.me/aisafetykz",
@@ -49,6 +53,7 @@ const organization = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content={STRINGS[lang].keywords} />
     <meta name="robots" content={noindex ? "noindex" : "index, follow"} />
     {
       !noindex && (
