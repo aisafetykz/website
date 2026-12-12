@@ -25,6 +25,7 @@ const embed = "https://tally.so/embed/zEDEAq?alignLeft=1&hideTitle=1&transparent
   <div class="container intro">
     <h1>{t.join}</h1>
     <p class="lede">{t.joinLede}</p>
+    <p class="deadline">{t.joinDeadline}</p>
   </div>
 
   <div class="container body">
@@ -101,6 +102,10 @@ const embed = "https://tally.so/embed/zEDEAq?alignLeft=1&hideTitle=1&transparent
   }
   .intro .lede {
     margin: 0;
+  }
+  .deadline {
+    margin: 0.75em 0 0;
+    color: var(--ink-soft);
   }
 
   .body {
