@@ -41,7 +41,7 @@ export const STRINGS = {
     studyLabel: "Study groups",
     studyTitle: "Learn AI safety with people near you.",
     studyText:
-      "In early 2027 we’re running free study groups based on the AGI Strategy Course developed by BlueDot Impact, a common starting point for people entering the field. Do the readings at home, then meet weekly in a small group to discuss them, in Russian or English, in Astana or online. Sign up and we’ll let you know when places open.",
+      "Starting in late January 2027, we’re running a free 5-week cohort based on the AGI Strategy Course developed by BlueDot Impact, a common starting point for people entering the field. Do the readings at home, then meet weekly in a small group to discuss them, in Russian or English, in Astana or online. Sign up and we’ll let you know when places open.",
     signUp: "Sign up",
     alsoOnTelegram: "Meanwhile, we’re on Telegram:",
     followChannel: "Follow the channel",
@@ -111,7 +111,7 @@ export const STRINGS = {
     studyLabel: "Учебные группы",
     studyTitle: "Изучайте безопасность ИИ вместе с людьми рядом.",
     studyText:
-      "В начале 2027 года мы запускаем бесплатные учебные группы на основе курса AGI Strategy, разработанного BlueDot Impact. С него часто начинают те, кто приходит в эту область. Материалы читаете дома, а раз в неделю обсуждаете их в небольшой группе, на русском или английском, в Астане или онлайн. Оставьте заявку, и мы сообщим, когда откроется набор.",
+      "В конце января 2027 года мы запускаем бесплатную пятинедельную программу на основе курса AGI Strategy, разработанного BlueDot Impact. С него часто начинают те, кто приходит в эту область. Материалы читаете дома, а раз в неделю обсуждаете их в небольшой группе, на русском или английском, в Астане или онлайн. Оставьте заявку, и мы сообщим, когда откроется набор.",
     signUp: "Записаться",
     alsoOnTelegram: "А пока мы в Telegram:",
     followChannel: "Подписаться на канал",
