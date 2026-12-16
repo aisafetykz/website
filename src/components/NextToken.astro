@@ -25,20 +25,23 @@ interface Props {
 const { prompt, candidates, label } = Astro.props;
 ---
 
+<!-- Everything but the sentence (the ids, the list, the probabilities) is
+     drawn by CSS from data attributes, so the page's text, which search
+     engines and screen readers read, is the sentence alone. -->
 <span class="sentence" data-next data-candidates={JSON.stringify(candidates)}
   >{
     prompt.map(([token, id], i) => (
-      <span class="tok" style={`--i: ${i}`}>{token.startsWith(" ") ? " " : ""}<span class="word">{token.trim()}<span class="id" aria-hidden="true">{id}</span></span></span>
+      <span class="tok" style={`--i: ${i}`}>{token.startsWith(" ") ? " " : ""}<span class="word" data-id={id}>{token.trim()}</span></span>
     ))
   }{" "}<span class="next"
     ><span class="token">{candidates[0][0]}</span
     ><span class="dist" aria-hidden="true"
-      ><span class="label">{label}</span
+      ><span class="label" data-text={label}></span
       ><span class="rows" style={`--count: ${candidates.length}`}
         >{
           candidates.map(([token]) => (
             <span class="row">
-              <span>{token}</span>
+              <span data-text={token} />
               <span class="bar">
                 <i />
               </span>
@@ -69,7 +72,15 @@ const { prompt, candidates, label } = Astro.props;
   .word {
     position: relative;
   }
-  .id {
+  [data-text]::before {
+    content: attr(data-text);
+  }
+  .p::before,
+  .chance::before {
+    content: attr(data-p);
+  }
+  .word::after {
+    content: attr(data-id);
     position: absolute;
     left: 0;
     bottom: calc(100% - 0.12em);
@@ -80,7 +91,7 @@ const { prompt, candidates, label } = Astro.props;
     /* Over the candidates' paper, which comes up as the ids go. */
     z-index: 1;
   }
-  .predicting .id {
+  .predicting .word::after {
     animation: id 1.1s var(--ease) calc(var(--i) * 90ms);
   }
   @keyframes id {
@@ -228,7 +239,7 @@ const { prompt, candidates, label } = Astro.props;
   }
 
   @container hero (max-aspect-ratio: 11/10) {
-    .id,
+    .word::after,
     .dist {
       display: none;
     }

@@ -25,8 +25,10 @@ type Candidate = [token: string, before: number, after: number];
 export const STRINGS = {
   en: {
     name: "AI Safety Kazakhstan",
-    description: "Making sure AI goes well. A community in Astana, Kazakhstan working to reduce catastrophic and existential risks from advanced AI.",
-    keywords: "AI safety Astana, AI safety Kazakhstan, AI alignment, AI governance, AI risk, Astana, Kazakhstan",
+    // The homepage's title in search results, after the name.
+    tagline: "AI Safety Community in Astana",
+    description: "Making sure AI goes well. An AI safety community in Astana, Kazakhstan working to reduce catastrophic and existential risks from advanced AI, with a free AI safety course in Astana and online.",
+    keywords: "AI safety Astana, AI safety Kazakhstan, AI safety Central Asia, AI alignment Kazakhstan, AI governance Kazakhstan, AI safety course Kazakhstan, BlueDot AGI Strategy study group, AI risk, Astana, Kazakhstan",
     imageAlt:
       "AI Safety Kazakhstan in large serif letters made of numbers, beside the Baiterek tower set in the same numbers.",
     locale: "en_US",
@@ -46,7 +48,7 @@ export const STRINGS = {
     alsoOnTelegram: "Meanwhile, we’re on Telegram:",
     followChannel: "Follow the channel",
     joinChat: "Join the chat",
-    lede: "A community in Kazakhstan working to reduce catastrophic and existential risks from advanced AI.",
+    lede: "An AI safety community in Kazakhstan working to reduce catastrophic and existential risks from advanced AI.",
     nextToken: "next token",
     footer: "Footer",
     footerCommunity: "Community",
@@ -95,8 +97,9 @@ export const STRINGS = {
   },
   ru: {
     name: "AI Safety Kazakhstan",
-    description: "Чтобы с ИИ всё было хорошо. Сообщество в Астане, Казахстан, которое работает над снижением катастрофических и экзистенциальных рисков от продвинутого ИИ.",
-    keywords: "безопасность ИИ Астана, безопасность ИИ Казахстан, AI safety Astana, AI safety Kazakhstan, согласование ИИ, риски ИИ, Астана, Казахстан",
+    tagline: "Сообщество по безопасности ИИ в Астане",
+    description: "Чтобы с ИИ всё было хорошо. Сообщество по безопасности искусственного интеллекта в Астане, Казахстан: работаем над снижением катастрофических и экзистенциальных рисков ИИ и проводим бесплатный курс по безопасности ИИ в Астане и онлайн.",
+    keywords: "безопасность ИИ Казахстан, безопасность искусственного интеллекта, сообщество AI Safety Астана, курс по безопасности ИИ, риски ИИ, элайнмент, согласование ИИ, AI safety Astana, AI safety Kazakhstan, Астана, Казахстан",
     imageAlt:
       "AI Safety Kazakhstan крупными буквами с засечками, сложенными из чисел, рядом с монументом Байтерек из тех же чисел.",
     locale: "ru_RU",
@@ -116,7 +119,7 @@ export const STRINGS = {
     alsoOnTelegram: "А пока мы в Telegram:",
     followChannel: "Подписаться на канал",
     joinChat: "Вступить в чат",
-    lede: "Сообщество в Казахстане, которое работает над снижением катастрофических и экзистенциальных рисков от продвинутого ИИ.",
+    lede: "Сообщество по безопасности ИИ в Казахстане, которое работает над снижением катастрофических и экзистенциальных рисков от продвинутого ИИ.",
     nextToken: "следующий токен",
     footer: "Подвал сайта",
     footerCommunity: "Сообщество",

@@ -9,7 +9,7 @@ export function predict(root: HTMLElement) {
   root.querySelectorAll<HTMLElement>("[data-next]").forEach((slot) => {
     const candidates: [token: string, before: number, after: number][] = JSON.parse(slot.dataset.candidates!);
     const rows = [...slot.querySelectorAll<HTMLElement>(".row")];
-    const chance = slot.querySelector(".chance")!;
+    const chance = slot.querySelector<HTMLElement>(".chance")!;
 
     // The probabilities `t` of the way through the layers, and each row at
     // its rank.
@@ -22,8 +22,9 @@ export function predict(root: HTMLElement) {
         row.style.setProperty("--rank", String(ranked.indexOf(i)));
         row.style.setProperty("--p", p.toFixed(3));
         row.classList.toggle("top", ranked[0] === i);
-        row.querySelector(".p")!.textContent = p.toFixed(2);
-        if (i === 0) chance.textContent = `p=${p.toFixed(2)}`;
+        // As attributes CSS draws, not text (see NextToken.astro).
+        row.querySelector<HTMLElement>(".p")!.dataset.p = p.toFixed(2);
+        if (i === 0) chance.dataset.p = `p=${p.toFixed(2)}`;
       });
     };
 
